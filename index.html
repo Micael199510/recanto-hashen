@@ -164,11 +164,6 @@ section[id]{scroll-margin-top:var(--s-900)}
 
 /* o espaço */
 .espaco-topo{display:grid;gap:var(--s-200);margin-bottom:var(--s-600);max-width:680px}
-.destaques{display:grid;gap:var(--s-200);margin-bottom:var(--s-700)}
-.destaques figure{position:relative;aspect-ratio:4/3;background:var(--nuvem);overflow:hidden}
-.destaques img{width:100%;height:100%;object-fit:cover}
-.destaques figcaption{position:absolute;left:var(--s-200);bottom:var(--s-200);background:var(--branco);border-radius:12px;padding:var(--s-100) var(--s-200);font-family:var(--serif);font-size:20px;line-height:28px}
-@media (min-width:768px){.destaques{grid-template-columns:1fr 1fr}.destaques figcaption{left:var(--s-300);bottom:var(--s-300);font-size:24px;line-height:32px;padding:var(--s-100) var(--s-300)}}
 .lista{columns:1;column-gap:var(--s-700)}
 .lista li{break-inside:avoid;display:flex;align-items:baseline;gap:var(--s-200);padding-block:var(--s-200);border-top:1px solid var(--linha);font-family:var(--serif);font-size:24px;line-height:32px}
 .lista .n{flex:none;width:24px;font-family:var(--sans);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.1em;color:var(--lilas)}
@@ -176,6 +171,46 @@ section[id]{scroll-margin-top:var(--s-900)}
 @media (min-width:640px){.lista{columns:2}}
 @media (min-width:1024px){.lista{columns:3}.lista li{font-size:30px;line-height:36px;padding-block:var(--s-300)}}
 
+/* fundo */
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fundo i{position:absolute;width:64vmax;height:64vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);animation:flutua 26s cubic-bezier(.45,0,.55,1) infinite alternate}
+.fundo i:nth-child(1){--c:rgba(246,170,174,.42);top:-18vmax;right:-20vmax}
+.fundo i:nth-child(2){--c:rgba(115,112,181,.24);top:34%;left:-28vmax;animation-duration:32s;animation-direction:alternate-reverse}
+.fundo i:nth-child(3){--c:rgba(246,170,174,.30);bottom:-26vmax;right:-12vmax;animation-duration:38s}
+@keyframes flutua{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vmax,5vmax,0) scale(1.12)}}
+.progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--rosa);transform:scaleX(0);transform-origin:0 50%}
+.frase{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(31,58,104,.08);box-shadow:0 16px 48px rgba(31,58,104,.06)}
+.local{background:rgba(245,246,248,.66)}
+.passo{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(31,58,104,.08);border-radius:24px;padding:var(--s-400);transition:transform .5s var(--curva),box-shadow .5s var(--curva)}
+.passo:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(31,58,104,.10)}
+@media (min-width:768px){.passos{gap:var(--s-300)}}
+.btn svg{transition:transform .5s var(--curva)}
+.btn:hover svg{transform:scale(1.15) rotate(-8deg)}
+/* lista clicável e fotos da estrutura */
+.lista li.tem-foto{padding:0}
+.lista li.tem-foto a{display:flex;align-items:baseline;gap:var(--s-200);width:100%;padding-block:var(--s-200);text-decoration:none;transition:transform .5s var(--curva),color .3s var(--curva)}
+.lista li.tem-foto svg{flex:none;align-self:center;margin-left:auto;width:20px;height:20px;fill:var(--lilas);opacity:.55;transition:transform .5s var(--curva),opacity .3s var(--curva)}
+.lista li.tem-foto a:hover{transform:translateX(8px);color:var(--lilas)}
+.lista li.tem-foto a:hover svg{opacity:1;transform:translateY(4px)}
+.lista li.tem-foto a:active{transform:translateX(8px) scale(.98)}
+@media (min-width:1024px){.lista li.tem-foto a{padding-block:var(--s-300)}}
+.destaques{display:grid;gap:var(--s-200);margin-top:var(--s-700)}
+.destaques figure{position:relative;aspect-ratio:4/3;background:var(--nuvem);overflow:hidden;border-radius:16px;scroll-margin-top:var(--s-900)}
+.destaques img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curva)}
+.destaques figure:hover img{transform:scale(1.05)}
+.destaques figcaption{position:absolute;left:var(--s-200);bottom:var(--s-200);background:var(--branco);border-radius:12px;padding:var(--s-100) var(--s-200);font-family:var(--serif);font-size:20px;line-height:28px;transition:transform .5s var(--curva)}
+.destaques figure:hover figcaption{transform:translateY(-4px)}
+.destaques figure::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 4px var(--rosa);opacity:0;pointer-events:none}
+.destaques figure.pisca::after{animation:pisca 1.8s var(--curva)}
+@keyframes pisca{0%,60%{opacity:1}100%{opacity:0}}
+@media (min-width:768px){
+  .destaques{grid-template-columns:repeat(6,1fr);grid-auto-rows:320px}
+  .destaques figure{aspect-ratio:auto;grid-column:span 2}
+  .destaques figure:nth-child(1){grid-column:span 4}
+  .destaques figure:nth-child(6),.destaques figure:nth-child(7){grid-column:span 3}
+  .destaques figcaption{left:var(--s-300);bottom:var(--s-300);font-size:24px;line-height:32px;padding:var(--s-100) var(--s-300)}
+}
+@media (prefers-reduced-motion:reduce){.fundo i{animation:none}.passo:hover,.lista li.tem-foto a:hover{transform:none}.destaques figure:hover img{transform:none}}
 /* galerias */
 .galeria{padding-block:var(--secao)}
 .galeria + .galeria{padding-top:0}
@@ -258,6 +293,8 @@ section[id]{scroll-margin-top:var(--s-900)}
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progresso" aria-hidden="true"></div>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
@@ -356,29 +393,32 @@ section[id]{scroll-margin-top:var(--s-900)}
         <h2 class="h2" id="t-espaco">O que tem <em>por aqui</em></h2>
         <p class="corpo-g">A chácara é grande e recebe de encontros pequenos a eventos maiores.</p>
       </div>
-      <div class="destaques revela">
-        <figure><img src="fotos/estrutura/piscina-salao.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Piscina com borda de pedra ao lado do salão coberto"><figcaption>Piscina</figcaption></figure>
-        <figure><img src="fotos/estrutura/salao-mesas.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Salão coberto com mesas e bancos compridos, aberto para o campo"><figcaption>Salão coberto</figcaption></figure>
-        <figure><img src="fotos/estrutura/salao-churrasqueira-piscina.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Churrasqueira de tijolos no salão coberto, com a piscina ao lado"><figcaption>Churrasqueira</figcaption></figure>
-        <figure><img src="fotos/estrutura/campo-futebol-casa.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Campo de futebol gramado com traves"><figcaption>Campo de futebol</figcaption></figure>
-      </div>
       <ol class="lista revela">
-        <li><span class="n">01</span>Salão coberto</li>
-        <li><span class="n">02</span>Piscina</li>
+        <li class="tem-foto"><a href="#foto-salao" aria-label="Salão coberto, ver foto"><span class="n">01</span>Salão coberto<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
+        <li class="tem-foto"><a href="#foto-piscina" aria-label="Piscina, ver foto"><span class="n">02</span>Piscina<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
         <li><span class="n">03</span>Sauna</li>
-        <li><span class="n">04</span>Churrasqueira</li>
+        <li class="tem-foto"><a href="#foto-churrasqueira" aria-label="Churrasqueira, ver foto"><span class="n">04</span>Churrasqueira<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
         <li><span class="n">05</span>Cozinha</li>
         <li><span class="n">06</span>4 banheiros</li>
-        <li><span class="n">07</span>Campo de futebol</li>
-        <li><span class="n">08</span>Quadra de areia</li>
+        <li class="tem-foto"><a href="#foto-campo" aria-label="Campo de futebol, ver foto"><span class="n">07</span>Campo de futebol<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
+        <li class="tem-foto"><a href="#foto-quadra" aria-label="Quadra de areia, ver foto"><span class="n">08</span>Quadra de areia<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
         <li><span class="n">09</span>Mesa de sinuca</li>
-        <li><span class="n">10</span>Área para fogueira</li>
+        <li class="tem-foto"><a href="#foto-fogueira" aria-label="Área para fogueira, ver foto"><span class="n">10</span>Área para fogueira<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
         <li><span class="n">11</span>Plantação</li>
-        <li><span class="n">12</span>Área verde e espaço livre</li>
+        <li class="tem-foto"><a href="#foto-area-verde" aria-label="Área verde e espaço livre, ver foto"><span class="n">12</span>Área verde e espaço livre<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></a></li>
         <li><span class="n">13</span>Estacionamento</li>
         <li><span class="n">14</span>Wi-Fi</li>
       </ol>
-      <p class="corpo espaco-nota">O aluguel é só do espaço, por diária. As casas não fazem parte.</p>
+      <p class="corpo espaco-nota">Toque nos itens com seta para ver a foto. O aluguel é só do espaço, por diária. As casas não fazem parte.</p>
+      <div class="destaques revela">
+        <figure id="foto-piscina"><img src="fotos/estrutura/piscina-salao.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Piscina com borda de pedra ao lado do salão coberto"><figcaption>Piscina</figcaption></figure>
+        <figure id="foto-salao"><img src="fotos/estrutura/salao-mesas.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Salão coberto com mesas e bancos compridos, aberto para o campo"><figcaption>Salão coberto</figcaption></figure>
+        <figure id="foto-churrasqueira"><img src="fotos/estrutura/salao-churrasqueira-piscina.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Churrasqueira de tijolos no salão coberto, com a piscina ao lado"><figcaption>Churrasqueira</figcaption></figure>
+        <figure id="foto-campo"><img src="fotos/estrutura/campo-futebol-casa.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Campo de futebol gramado com traves"><figcaption>Campo de futebol</figcaption></figure>
+        <figure id="foto-quadra"><img src="fotos/estrutura/quadra-areia.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Quadra de areia com rede, cercada de verde"><figcaption>Quadra de areia</figcaption></figure>
+        <figure id="foto-area-verde"><img src="fotos/estrutura/gramado-mesas-piscina.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Gramado com mesinhas coloridas, árvores e a piscina ao fundo"><figcaption>Área verde e espaço livre</figcaption></figure>
+        <figure id="foto-fogueira"><img src="fotos/o-lugar/08-fogueira.jpg" width="1280" height="850" loading="lazy" decoding="async" alt="Fogueira acesa à noite"><figcaption>Área para fogueira</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -630,6 +670,24 @@ section[id]{scroll-margin-top:var(--s-900)}
   function aoRolar(){ if(!pedido){pedido=true;requestAnimationFrame(acende);} }
   if(reduz){ pals.forEach(function(s){s.classList.add('on');}); }
   else { window.addEventListener('scroll',aoRolar,{passive:true}); acende(); }
+
+  /* barra de progresso da rolagem */
+  var barra = document.querySelector('.progresso'), pedeBarra = false;
+  function moveBarra(){ pedeBarra=false; var m = document.documentElement.scrollHeight - window.innerHeight; barra.style.transform = 'scaleX('+(m>0?Math.min(1,window.scrollY/m):0)+')'; }
+  window.addEventListener('scroll',function(){ if(!pedeBarra){pedeBarra=true;requestAnimationFrame(moveBarra);} },{passive:true});
+  moveBarra();
+
+  /* lista de O espaço: clicar leva à foto */
+  document.querySelectorAll('.lista li.tem-foto a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var alvo = document.getElementById(a.getAttribute('href').slice(1));
+      if(!alvo) return;
+      e.preventDefault();
+      alvo.closest('.revela').classList.add('visto');
+      alvo.scrollIntoView({behavior: reduz ? 'auto' : 'smooth', block:'center'});
+      alvo.classList.remove('pisca'); void alvo.offsetWidth; alvo.classList.add('pisca');
+    });
+  });
 
   /* galerias em arco (computador) */
   var mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
